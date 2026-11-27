@@ -1,41 +1,44 @@
-function simplify(L)
-while reduce(L)
+function ls = simplify(L)
+change = true;
+while change
+    [L, change] = reduce(L);
 end
 
 % fix labels so that they are 1...n with no gaps
+
+% select which indices exist
+buffer = zeros(height(L), 1);
+for i = 1:length(L)
+    buffer(L(i)) = 1;
+end
+% then form a map of their relabels
 j = 1;
-last = 0;
-for i = 1:height(L)
-    % will be in order, so first is the lowest
-    if L(i, 1) > last
-        relabel(L, L(i, 1), j);
-        last = L(i, 1);
-        j = j + 1;
-    end
-    % TODO: if there is an over twice in a row, the middle segment will be
-    % missed
-
-    % will hit every 
-    if L(i, 3) > last
-        relabel(L, L(i, 3), j);
-        last = L(i, 3);
+for i = 1:length(buffer)
+    if buffer(i) == 1
+        buffer(i) = j;
         j = j + 1;
     end
 end
+% apply new labels
+for i = 1:length(L)
+    L(i) = buffer(L(i));
 end
 
-function c = reduce(L)
+ls = L;
+end
+
+function [ls, c] = reduce(L)
 % simple twist in knot
 X = 1;
 while X <= height(L)
     if L(X, 1) == L(X, 4)
-        relabel(L, L(X, 1), L(X, 2));
-        relabel(L, L(X, 3), L(X, 2));
+        L = relabel(L, L(X, 1), L(X, 2));
+        L = relabel(L, L(X, 3), L(X, 2));
         c = true;
         L(X, :) = [];
     elseif L(X, 2) == L(X, 3)
-        relabel(L, L(X, 2), L(X, 1));
-        relabel(L, L(X, 4), L(X, 1));
+        L = relabel(L, L(X, 2), L(X, 1));
+        L = relabel(L, L(X, 4), L(X, 1));
         c = true;
         L(X, :) = [];
     else
@@ -46,12 +49,12 @@ end
 X = 1;
 while X < height(L)
     if (L(X, 2) == L(X+1, 2) || L(X, 4) == L(X+1, 4)) && L(X, 3) == L(X+1, 1)
-        relabel(L, L(X, 3), L(X, 1));
-        relabel(L, L(X+1, 3), L(X, 1));
+        L = relabel(L, L(X, 3), L(X, 1));
+        L = relabel(L, L(X+1, 3), L(X, 1));
 
-        relabel(L, L(X, 4), L(X, 2));
-        relabel(L, L(X+1, 2), L(X, 2));
-        relabel(L, L(X+1, 4), L(X, 2));
+        L = relabel(L, L(X, 4), L(X, 2));
+        L = relabel(L, L(X+1, 2), L(X, 2));
+        L = relabel(L, L(X+1, 4), L(X, 2));
         c = true;
         L(X+1, :) = [];
         L(X, :) = [];
@@ -60,10 +63,11 @@ while X < height(L)
     end
 end
 
+ls = L;
 end
 
 % relabels all a's to b's
-function relabel(L, a, b)
+function ls = relabel(L, a, b)
 if a == b
     return
 end
@@ -72,4 +76,5 @@ for i = 1:length(L)
         L(i) = b;
     end
 end
+ls = L;
 end
