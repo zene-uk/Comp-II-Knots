@@ -19,10 +19,3 @@ for c = 1:n
 end
 w = sum(signs);
 end
-
-
-% % Examples:
-% 
-% writhe([1 5 2 4; 3 1 4 6; 5 3 6 2]) % trefoil   -> 3
-% writhe([4 2 5 1; 8 6 1 5; 6 3 7 4; 2 7 3 8]) % figure-8  -> 0
-% writhe([1 3 2 4; 3 1 4 2]) % Hopf link -> 2

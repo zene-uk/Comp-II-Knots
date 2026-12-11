@@ -1,0 +1,119 @@
+classdef tests < matlab.unittest.TestCase
+    properties
+        Unknot
+        Trefoil
+        Hopf_Link
+        Cinquefoil
+        Figure8
+    end
+    
+    methods (TestMethodSetup)
+        % create example knots from PD
+        function create_knots(testCase)
+            testCase.Unknot = [];
+            testCase.Trefoil = [1 5 2 4;
+                3 1 4 6;
+                5 3 6 2];
+            testCase.Hopf_Link = [1 4 2 3;
+                3 2 4 1];
+            testCase.Cinquefoil = [1 7 2 6;
+                3 9 4 8;
+                5 1 6 10;
+                7 3 8 2;
+                9 5 10 4];
+            testCase.Figure8 = [2 7 3 8;
+                4 2 5 1;
+                6 3 7 4;
+                8 6 1 5];
+        end
+        % so that functions in src can be called in tests
+        function add_src(testCase)
+            import matlab.unittest.fixtures.PathFixture
+            testCase.applyFixture(PathFixture("../src"));
+        end
+    end
+
+    methods (Test)
+        % kauffman tests
+        function kauffman_unknot(testCase)
+            syms A;
+            p = kauffman_bracket(A, testCase.Unknot);
+
+            testCase.verifyTrue(isAlways(p == 1), ...
+                "Polynomial " + string(p) + " is incorrect.");
+        end
+        function kauffman_trefoil(testCase)
+            syms A;
+            p = kauffman_bracket(A, testCase.Trefoil);
+
+            testCase.verifyTrue(isAlways(p == A^-7 - A^-3 - A^5), ...
+                "Polynomial " + string(p) + " is incorrect.");
+        end
+        function kauffman_cinquefoil(testCase)
+            syms A;
+            p = kauffman_bracket(A, testCase.Cinquefoil);
+
+            testCase.verifyTrue(isAlways(p == A^-13 - A^-9 + A^-5 - A^-1 - A^7), ...
+                "Polynomial " + string(p) + " is incorrect.");
+        end
+        function kauffman_figure8(testCase)
+            syms A;
+            p = kauffman_bracket(A, testCase.Figure8);
+
+            testCase.verifyTrue(isAlways(p == A^-8 - A^-4 + 1 - A^4 + A^8), ...
+                "Polynomial " + string(p) + " is incorrect.");
+        end
+        function kauffman_hopf_link(testCase)
+            syms A;
+            p = kauffman_bracket(A, testCase.Hopf_Link);
+
+            testCase.verifyTrue(isAlways(p == -A^4 - A^(-4)), ...
+                "Polynomial " + string(p) + " is incorrect.");
+        end
+
+        % writhe tests
+        function writhe_trefoil(testCase)
+            w = writhe(testCase.Trefoil);
+
+            testCase.verifyEqual(w, 3);
+        end
+        function writhe_cinquefoil(testCase)
+            w = writhe(testCase.Cinquefoil);
+
+            testCase.verifyEqual(w, 5);
+        end
+        function writhe_figure8(testCase)
+            w = writhe(testCase.Figure8);
+
+            testCase.verifyEqual(w, 0);
+        end
+        function writhe_hopf_link(testCase)
+            w = writhe(testCase.Hopf_Link);
+
+            testCase.verifyEqual(w, 2);
+        end
+
+        function jones_trefoil(testCase)
+            syms t;
+            p = jones_polynomial(t, testCase.Trefoil);
+
+            testCase.verifyTrue(isAlways(p == t + t^3 - t^4), ...
+                "Polynomial " + string(p) + " is incorrect.");
+        end
+        function jones_cinquefoil(testCase)
+            syms t;
+            p = jones_polynomial(t, testCase.Cinquefoil);
+
+            testCase.verifyTrue(isAlways(p == t^2 + t^4 - t^5 + t^6 - t^7), ...
+                "Polynomial " + string(p) + " is incorrect.");
+        end
+        function jones_figure8(testCase)
+            syms t;
+            p = jones_polynomial(t, testCase.Figure8);
+            
+            testCase.verifyTrue(isAlways(p == t^-2 - t^-1 + 1 - t + t^2), ...
+                "Polynomial " + string(p) + " is incorrect.");
+        end
+    end
+
+end

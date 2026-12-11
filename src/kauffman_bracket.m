@@ -10,7 +10,7 @@
 % The unknot can be represented as an empty array [] if it is in its
 % simplest form (a circle with no crossings).
 
-function bracket = Kauffman_bracket(A,K)
+function bracket = kauffman_bracket(A,K)
 if isequal(K,[])
     bracket = 1;
 % This is the 1st rule for the Kauffman bracket.
@@ -55,10 +55,10 @@ else
         % (using the 3rd rule).
         if isequal(first_row, [i i k k])
             K(1,:) = [];
-            bracket = (-A^2 - A^(-2))*(-A^3)*Kauffman_bracket(A,K);
+            bracket = (-A^2 - A^(-2))*(-A^3)*kauffman_bracket(A,K);
         elseif isequal(first_row, [i k k i])
             K(1,:) = [];
-            bracket = (-A^2 - A^(-2))*(-A^(-3))*Kauffman_bracket(A,K);
+            bracket = (-A^2 - A^(-2))*(-A^(-3))*kauffman_bracket(A,K);
         else
             % If there is a twist (as in Reidemeister Type I) then either K_1 or K_2
             % will have a disconnected circle (unknot) which needs to be accounted for.
@@ -76,14 +76,14 @@ else
                 l_pos = K==K(1,4);
                 K(l_pos) = k;
                 K(1,:) = [];
-                bracket = (-A^3)*Kauffman_bracket(A,K);
+                bracket = (-A^3)*kauffman_bracket(A,K);
             elseif isequal(first_row, [i k k l]) | isequal(first_row, [i j k i])
                 j_pos = K==K(1,2);
                 K(j_pos) = k;
                 l_pos = K==K(1,4);
                 K(l_pos) = i;
                 K(1,:) = [];
-                bracket = (-A^(-3))*Kauffman_bracket(A,K);
+                bracket = (-A^(-3))*kauffman_bracket(A,K);
             % From here we just use the general method as described earlier.
             else
                 K_1 = K;
@@ -98,7 +98,7 @@ else
                 l_pos_2 = K_2==K_2(1,4);
                 K_2(l_pos_2) = i;
                 K_2(1,:) = [];
-                bracket = A*Kauffman_bracket(A,K_1) + (A^(-1))*Kauffman_bracket(A,K_2);
+                bracket = A*kauffman_bracket(A,K_1) + (A^(-1))*kauffman_bracket(A,K_2);
             end
         end 
     end
@@ -108,31 +108,3 @@ end
 bracket = sym(bracket);
 bracket = expand(bracket);
 end
-
-
-% % Examples:
-% 
-% syms A
-% 
-% Unknot = [];
-% Kauffman_bracket(A,Unknot)
-% % = 1
-% 
-% Trefoil = [1 4 2 5;
-%            3 6 4 1;
-%            5 2 6 3];
-% Kauffman_bracket(A,Trefoil)
-% % = A^7 - A^3 - A^(-5)
-% 
-% Hopf_Link = [1 4 2 3;
-%              3 2 4 1];
-% Kauffman_bracket(A,Hopf_Link)
-% % = -A^4 - A^(-4)
-% 
-% Cinquefoil = [1 6 2 7;
-%               3 8 4 9;
-%               5 10 6 1;
-%               7 2 8 3;
-%               9 4 10 5];
-% Kauffman_bracket(A,Cinquefoil)
-% % = A^13 - A^9 + A^5 - A - A^(-7)
