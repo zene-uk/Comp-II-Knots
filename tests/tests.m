@@ -138,6 +138,37 @@ classdef tests < matlab.unittest.TestCase
             testCase.verifyTrue(isAlways(p == t^-2 - t^-1 + 1 - t + t^2), ...
                 "Polynomial " + string(p) + " is incorrect.");
         end
+
+        % testing isotopic knots
+        function jones_trefoil_2(testCase)
+            iso = [1 5 2 4;
+                2 8 3 7;
+                5 1 6 8;
+                6 4 7 3];
+            syms t;
+            p = jones_polynomial(t, iso);
+
+            testCase.verifyTrue(isAlways(p == t + t^3 - t^4), ...
+                "Polynomial " + string(p) + " is incorrect.");
+        end
+        function jones_cinquefoil_2(testCase)
+            iso = [2 18 3 17;
+                4 16 5 15;
+                5 1 6 22;
+                10 11 11 12;
+                12 9 13 10;
+                14 8 15 7;
+                16 2 17 1;
+                18 4 19 3;
+                19 8 20 9;
+                20 14 21 13;
+                21 7 22 6];
+            syms t;
+            p = jones_polynomial(t, iso);
+
+            testCase.verifyTrue(isAlways(p == t^2 + t^4 - t^5 + t^6 - t^7), ...
+                "Polynomial " + string(p) + " is incorrect.");
+        end
     end
 
 end

@@ -71,31 +71,31 @@ else
             %   This gives a final answer of -A^(-3)*Kauffman_bracket(K_0)
             % (Where K_0 is K with the first crossing, [i j k l], removed)
             if isequal(first_row, [i j k k]) | isequal(first_row, [i i k l])
-                j_pos = K==K(1,2);
+                j_pos = K==j;
                 K(j_pos) = i;
-                l_pos = K==K(1,4);
+                l_pos = K==l;
                 K(l_pos) = k;
                 K(1,:) = [];
                 bracket = (-A^3)*kauffman_bracket(A,K);
             elseif isequal(first_row, [i k k l]) | isequal(first_row, [i j k i])
-                j_pos = K==K(1,2);
+                j_pos = K==j;
                 K(j_pos) = k;
-                l_pos = K==K(1,4);
+                l_pos = K==l;
                 K(l_pos) = i;
                 K(1,:) = [];
                 bracket = (-A^(-3))*kauffman_bracket(A,K);
             % From here we just use the general method as described earlier.
             else
                 K_1 = K;
-                j_pos_1 = K_1==K_1(1,2);
+                j_pos_1 = K_1==j;
                 K_1(j_pos_1) = i;
-                l_pos_1 = K_1==K_1(1,4);
+                l_pos_1 = K_1==l;
                 K_1(l_pos_1) = k;
                 K_1(1,:) = [];
                 K_2 = K;
-                j_pos_2 = K_2==K_2(1,2);
+                j_pos_2 = K_2==j;
                 K_2(j_pos_2) = k;
-                l_pos_2 = K_2==K_2(1,4);
+                l_pos_2 = K_2==l;
                 K_2(l_pos_2) = i;
                 K_2(1,:) = [];
                 bracket = A*kauffman_bracket(A,K_1) + (A^(-1))*kauffman_bracket(A,K_2);

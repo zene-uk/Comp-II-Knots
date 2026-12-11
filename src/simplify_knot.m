@@ -70,6 +70,7 @@ end
 % relabels all a's to b's
 function ls = relabel(L, a, b)
 if a == b
+    ls = L;
     return
 end
 for i = 1:numel(L)
