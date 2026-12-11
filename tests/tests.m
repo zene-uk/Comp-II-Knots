@@ -2,8 +2,10 @@ classdef tests < matlab.unittest.TestCase
     properties
         Unknot
         Trefoil
+        Trefoil2
         Hopf_Link
         Cinquefoil
+        Cinquefoil2
         Figure8
     end
     
@@ -11,20 +13,45 @@ classdef tests < matlab.unittest.TestCase
         % create example knots from PD
         function create_knots(testCase)
             testCase.Unknot = [];
+            % right handed trefoil
             testCase.Trefoil = [1 5 2 4;
                 3 1 4 6;
                 5 3 6 2];
+            testCase.Trefoil2 = [1 5 2 4;
+                2 8 3 7;
+                5 1 6 8;
+                6 4 7 3];
             testCase.Hopf_Link = [1 4 2 3;
                 3 2 4 1];
+            % mirrored cinquefoil
             testCase.Cinquefoil = [1 7 2 6;
                 3 9 4 8;
                 5 1 6 10;
                 7 3 8 2;
                 9 5 10 4];
+            testCase.Cinquefoil2 = [2 18 3 17;
+                4 16 5 15;
+                5 1 6 22;
+                10 11 11 12;
+                12 9 13 10;
+                14 8 15 7;
+                16 2 17 1;
+                18 4 19 3;
+                19 8 20 9;
+                20 14 21 13;
+                21 7 22 6];
             testCase.Figure8 = [2 7 3 8;
                 4 2 5 1;
                 6 3 7 4;
                 8 6 1 5];
+            % check that all knot planar diagrams are valid
+            testCase.assertTrue(verify_pd(testCase.Unknot));
+            testCase.assertTrue(verify_pd(testCase.Trefoil));
+            testCase.assertTrue(verify_pd(testCase.Trefoil2));
+            testCase.assertTrue(verify_pd(testCase.Hopf_Link));
+            testCase.assertTrue(verify_pd(testCase.Cinquefoil));
+            testCase.assertTrue(verify_pd(testCase.Cinquefoil2));
+            testCase.assertTrue(verify_pd(testCase.Figure8));
         end
         % so that functions in src can be called in tests
         function add_src(testCase)
@@ -141,30 +168,15 @@ classdef tests < matlab.unittest.TestCase
 
         % testing isotopic knots
         function jones_trefoil_2(testCase)
-            iso = [1 5 2 4;
-                2 8 3 7;
-                5 1 6 8;
-                6 4 7 3];
             syms t;
-            p = jones_polynomial(t, iso);
+            p = jones_polynomial(t, testCase.Trefoil2);
 
             testCase.verifyTrue(isAlways(p == t + t^3 - t^4), ...
                 "Polynomial " + string(p) + " is incorrect.");
         end
         function jones_cinquefoil_2(testCase)
-            iso = [2 18 3 17;
-                4 16 5 15;
-                5 1 6 22;
-                10 11 11 12;
-                12 9 13 10;
-                14 8 15 7;
-                16 2 17 1;
-                18 4 19 3;
-                19 8 20 9;
-                20 14 21 13;
-                21 7 22 6];
             syms t;
-            p = jones_polynomial(t, iso);
+            p = jones_polynomial(t, testCase.Cinquefoil2);
 
             testCase.verifyTrue(isAlways(p == t^2 + t^4 - t^5 + t^6 - t^7), ...
                 "Polynomial " + string(p) + " is incorrect.");
