@@ -1,4 +1,4 @@
-function planarMatrix = braidWord2Matrix(braidWord)
+function planarMatrix = braid_to_pd(braidWord)
 %Initialise variables
 n = max(abs(braidWord)) + 1; %Number of strings
 m = length(braidWord); %Number of crossings
@@ -14,7 +14,7 @@ for i = 1:n %Loop through once for each column
         %Check if the crossing affects the current column
         if abs(braidWord(j)) == index
             %Check the sign of the crossing
-            if braidWord(j) > 0
+            if braidWord(j) < 0
                 %Assign labels to the crossing in the planar matrix
                 planarMatrix(j,2) = count;
                 planarMatrix(j,4) = count + 1;           
@@ -26,7 +26,7 @@ for i = 1:n %Loop through once for each column
             index = index + 1;
             count = count + 1;
         elseif abs(braidWord(j)) == index - 1
-            if braidWord(j) > 0
+            if braidWord(j) < 0
                 planarMatrix(j,1) = count;
                 planarMatrix(j,3) = count + 1;       
             else

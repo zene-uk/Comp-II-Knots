@@ -92,7 +92,8 @@ classdef tests < matlab.unittest.TestCase
 
             testCase.verifyEqual(w, 2);
         end
-
+        
+        % jones polynomial tests
         function jones_trefoil(testCase)
             syms t;
             p = jones_polynomial(t, testCase.Trefoil);
@@ -111,6 +112,29 @@ classdef tests < matlab.unittest.TestCase
             syms t;
             p = jones_polynomial(t, testCase.Figure8);
             
+            testCase.verifyTrue(isAlways(p == t^-2 - t^-1 + 1 - t + t^2), ...
+                "Polynomial " + string(p) + " is incorrect.");
+        end
+
+        % braids tests
+        function braids_trefoil(testCase)
+            syms t;
+            p = braid_jones(t, [1, 1, 1]);
+
+            testCase.verifyTrue(isAlways(p == t + t^3 - t^4), ...
+                "Polynomial " + string(p) + " is incorrect.");
+        end
+        function braids_cinquefoil(testCase)
+            syms t;
+            p = braid_jones(t, [1, 1, 1, 1, 1]);
+
+            testCase.verifyTrue(isAlways(p == t^2 + t^4 - t^5 + t^6 - t^7), ...
+                "Polynomial " + string(p) + " is incorrect.");
+        end
+        function braids_figure8(testCase)
+            syms t;
+            p = braid_jones(t, [1, -2, 1, -2]);
+
             testCase.verifyTrue(isAlways(p == t^-2 - t^-1 + 1 - t + t^2), ...
                 "Polynomial " + string(p) + " is incorrect.");
         end
