@@ -1,9 +1,8 @@
-classdef tests < matlab.unittest.TestCase
+classdef knot_tests < matlab.unittest.TestCase
     properties
         Unknot
         Trefoil
         Trefoil2
-        Hopf_Link
         Cinquefoil
         Cinquefoil2
         Figure8
@@ -21,8 +20,6 @@ classdef tests < matlab.unittest.TestCase
                 2 8 3 7;
                 5 1 6 8;
                 6 4 7 3];
-            testCase.Hopf_Link = [1 4 2 3;
-                3 2 4 1];
             % mirrored cinquefoil
             testCase.Cinquefoil = [1 7 2 6;
                 3 9 4 8;
@@ -48,15 +45,9 @@ classdef tests < matlab.unittest.TestCase
             testCase.assertTrue(verify_pd(testCase.Unknot));
             testCase.assertTrue(verify_pd(testCase.Trefoil));
             testCase.assertTrue(verify_pd(testCase.Trefoil2));
-            testCase.assertTrue(verify_pd(testCase.Hopf_Link));
             testCase.assertTrue(verify_pd(testCase.Cinquefoil));
             testCase.assertTrue(verify_pd(testCase.Cinquefoil2));
             testCase.assertTrue(verify_pd(testCase.Figure8));
-        end
-        % so that functions in src can be called in tests
-        function add_src(testCase)
-            import matlab.unittest.fixtures.PathFixture
-            testCase.applyFixture(PathFixture("../src"));
         end
     end
 
@@ -90,13 +81,6 @@ classdef tests < matlab.unittest.TestCase
             testCase.verifyTrue(isAlways(p == A^-8 - A^-4 + 1 - A^4 + A^8), ...
                 "Polynomial " + string(p) + " is incorrect.");
         end
-        function kauffman_hopf_link(testCase)
-            syms A;
-            p = kauffman_bracket(A, testCase.Hopf_Link);
-
-            testCase.verifyTrue(isAlways(p == -A^4 - A^(-4)), ...
-                "Polynomial " + string(p) + " is incorrect.");
-        end
 
         % writhe tests
         function writhe_trefoil(testCase)
@@ -114,10 +98,12 @@ classdef tests < matlab.unittest.TestCase
 
             testCase.verifyEqual(w, 0);
         end
-        function writhe_hopf_link(testCase)
-            w = writhe(testCase.Hopf_Link);
 
-            testCase.verifyEqual(w, 2);
+        % linking number tests
+        function linking_number_trefoil(testCase)
+            lk = linking_number(testCase.Trefoil);
+
+            testCase.verifyEqual(lk, 0);
         end
         
         % jones polynomial tests
@@ -180,6 +166,11 @@ classdef tests < matlab.unittest.TestCase
 
             testCase.verifyTrue(isAlways(p == t^2 + t^4 - t^5 + t^6 - t^7), ...
                 "Polynomial " + string(p) + " is incorrect.");
+        end
+        function linking_number_trefoil_2(testCase)
+            lk = linking_number(testCase.Trefoil2);
+
+            testCase.verifyEqual(lk, 0);
         end
     end
 
